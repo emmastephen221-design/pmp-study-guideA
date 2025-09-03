@@ -1,0 +1,505 @@
+import React, { useState } from 'react';
+import { CheckCircle, Circle, Calendar, Book, Target, AlertCircle, Trophy, Clock, Users, Cog, Building } from 'lucide-react';
+
+export default function PMPStudyGuide() {
+  const [completedTasks, setCompletedTasks] = useState({});
+  const [expandedSections, setExpandedSections] = useState({});
+
+  const toggleTask = (taskId) => {
+    setCompletedTasks(prev => ({
+      ...prev,
+      [taskId]: !prev[taskId]
+    }));
+  };
+
+  const toggleSection = (sectionId) => {
+    setExpandedSections(prev => ({
+      ...prev,
+      [sectionId]: !prev[sectionId]
+    }));
+  };
+
+  const TaskItem = ({ id, children }) => (
+    <div className="flex items-start gap-3 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors">
+      <button 
+        onClick={() => toggleTask(id)}
+        className="mt-1 text-green-600 hover:text-green-700"
+      >
+        {completedTasks[id] ? <CheckCircle size={20} /> : <Circle size={20} />}
+      </button>
+      <div className={completedTasks[id] ? 'line-through text-gray-600' : 'text-gray-800'}>
+        {children}
+      </div>
+    </div>
+  );
+
+  const domains = [
+    {
+      name: "Domain I: People",
+      percentage: "42%",
+      icon: <Users className="w-6 h-6" />,
+      color: "bg-blue-500",
+      description: "Leading teams, stakeholder management, and communication",
+      keyTopics: [
+        "Leadership styles & emotional intelligence",
+        "Team development & conflict resolution", 
+        "Stakeholder engagement strategies",
+        "Communication planning & management",
+        "Motivating and empowering teams",
+        "Negotiation and influencing skills"
+      ],
+      tasks: [
+        "Manage conflict",
+        "Lead a team", 
+        "Support team performance",
+        "Empower team members and stakeholders",
+        "Ensure team members/stakeholders are adequately trained",
+        "Build shared understanding",
+        "Engage and support virtual teams",
+        "Define team ground rules",
+        "Mentor relevant stakeholders",
+        "Promote team performance through application of emotional intelligence"
+      ]
+    },
+    {
+      name: "Domain II: Process", 
+      percentage: "50%",
+      icon: <Cog className="w-6 h-6" />,
+      color: "bg-green-500", 
+      description: "Technical project management processes and execution",
+      keyTopics: [
+        "Project lifecycle management",
+        "Scope, schedule & cost management",
+        "Quality assurance & control",
+        "Risk identification & management", 
+        "Procurement & resource management",
+        "Integration management",
+        "Agile & predictive methodologies"
+      ],
+      tasks: [
+        "Execute project with urgency to deliver business value",
+        "Manage communications",
+        "Assess & manage risks", 
+        "Engage stakeholders",
+        "Create project artifacts",
+        "Manage project changes",
+        "Plan & manage budget/resources",
+        "Manage quality of products/deliverables",
+        "Plan & manage scope",
+        "Integrate project planning activities",
+        "Manage project issues",
+        "Ensure knowledge transfer for project continuity",
+        "Plan & manage schedule",
+        "Plan & manage procurement",
+        "Apply project management standards & best practices",
+        "Establish project governance structure", 
+        "Manage project artifacts"
+      ]
+    },
+    {
+      name: "Domain III: Business Environment",
+      percentage: "8%", 
+      icon: <Building className="w-6 h-6" />,
+      color: "bg-purple-500",
+      description: "Strategic alignment and organizational context",
+      keyTopics: [
+        "Organizational strategy & PMO",
+        "Compliance & regulatory requirements",
+        "Market conditions & business case",
+        "Organizational change management",
+        "Benefits realization"
+      ],
+      tasks: [
+        "Plan & manage project compliance",
+        "Evaluate & deliver project benefits and value",
+        "Evaluate & address external business environment changes",
+        "Support organizational change"
+      ]
+    }
+  ];
+
+  const studyPlan = [
+    { 
+      week: "Week 1-2", 
+      focus: "Application & Foundations", 
+      tasks: [
+        "Verify eligibility requirements (degree + experience + 35 hours training)",
+        "Submit PMI application (allow 5-7 days for approval)", 
+        "Get PMBOK Guide 7th Edition",
+        "Download official PMP Exam Content Outline",
+        "Join PMI as member (saves $60 on exam fee)"
+      ]
+    },
+    { 
+      week: "Week 3-4", 
+      focus: "PMBOK 7 Foundations", 
+      tasks: [
+        "Study 12 Project Management Principles",
+        "Learn 8 Project Performance Domains", 
+        "Understand predictive vs agile approaches",
+        "Review project lifecycle concepts"
+      ]
+    },
+    { 
+      week: "Week 5-7", 
+      focus: "Domain II: Process (50%)", 
+      tasks: [
+        "Master scope, schedule, cost management",
+        "Study risk management processes",
+        "Learn quality management techniques", 
+        "Practice EVM formulas (SV, CV, SPI, CPI)",
+        "Understand procurement management",
+        "Review communication management"
+      ]
+    },
+    { 
+      week: "Week 8-10", 
+      focus: "Domain I: People (42%)", 
+      tasks: [
+        "Study leadership styles & emotional intelligence",
+        "Learn conflict resolution techniques",
+        "Practice stakeholder engagement scenarios",
+        "Master team development stages (Tuckman)",
+        "Study motivation theories (Maslow, Herzberg)",
+        "Learn negotiation and influencing skills"
+      ]
+    },
+    { 
+      week: "Week 11", 
+      focus: "Domain III: Business Environment (8%)", 
+      tasks: [
+        "Study organizational structures & PMO",
+        "Learn compliance and governance",
+        "Understand benefits realization",
+        "Review organizational change management"
+      ]
+    },
+    { 
+      week: "Week 12-14", 
+      focus: "Agile & Hybrid Approaches (50% of exam)", 
+      tasks: [
+        "Master Scrum framework & roles",
+        "Study Kanban methodology", 
+        "Learn hybrid project approaches",
+        "Practice agile estimation techniques",
+        "Understand agile risk management"
+      ]
+    },
+    { 
+      week: "Week 15-16", 
+      focus: "Practice Exams & Final Review", 
+      tasks: [
+        "Take full-length practice exams (aim for 80%+)",
+        "Review weak areas from practice tests", 
+        "Practice different question types", 
+        "Schedule your exam!",
+        "Final review of key formulas & concepts"
+      ]
+    }
+  ];
+
+  const keyFormulas = [
+    "EV (Earned Value) = % Complete × BAC",
+    "SV (Schedule Variance) = EV - PV", 
+    "CV (Cost Variance) = EV - AC",
+    "SPI (Schedule Performance Index) = EV / PV",
+    "CPI (Cost Performance Index) = EV / AC",
+    "ETC (Estimate to Complete) = (BAC - EV) / CPI",
+    "EAC (Estimate at Completion) = AC + ETC"
+  ];
+
+  const completedCount = Object.values(completedTasks).filter(Boolean).length;
+  const totalTasks = studyPlan.reduce((total, week) => total + week.tasks.length, 0);
+
+  return (
+    <div className="max-w-5xl mx-auto p-6 bg-white">
+      {/* Header */}
+      <div className="text-center mb-8">
+        <Trophy className="w-12 h-12 mx-auto text-yellow-500 mb-4" />
+        <h1 className="text-3xl font-bold text-gray-800 mb-2">PMP 2025 Study Guide</h1>
+        <p className="text-gray-600">Complete prep tracker for the Project Management Professional certification</p>
+        <div className="mt-4 text-sm text-blue-600 bg-blue-50 px-4 py-2 rounded-lg inline-block">
+          Based on PMBOK Guide 7th Edition • 50% Predictive/50% Agile-Hybrid
+        </div>
+      </div>
+
+      {/* Progress Bar */}
+      <div className="mb-8 p-4 bg-gradient-to-r from-blue-50 to-green-50 rounded-lg">
+        <div className="flex items-center justify-between mb-2">
+          <span className="font-medium">Study Progress</span>
+          <span className="text-sm text-gray-600">{completedCount}/{totalTasks} tasks completed</span>
+        </div>
+        <div className="w-full bg-gray-200 rounded-full h-3">
+          <div 
+            className="bg-gradient-to-r from-blue-500 to-green-500 h-3 rounded-full transition-all duration-500"
+            style={{width: `${(completedCount / totalTasks) * 100}%`}}
+          ></div>
+        </div>
+      </div>
+
+      {/* Exam Quick Facts */}
+      <div className="grid md:grid-cols-4 gap-4 mb-8">
+        <div className="text-center p-4 bg-blue-50 rounded-lg">
+          <Clock className="w-8 h-8 mx-auto text-blue-500 mb-2" />
+          <div className="text-2xl font-bold text-blue-600">230 min</div>
+          <div className="text-sm text-gray-600">Exam Duration</div>
+        </div>
+        <div className="text-center p-4 bg-green-50 rounded-lg">
+          <Target className="w-8 h-8 mx-auto text-green-500 mb-2" />
+          <div className="text-2xl font-bold text-green-600">180</div>
+          <div className="text-sm text-gray-600">Questions (175 scored)</div>
+        </div>
+        <div className="text-center p-4 bg-purple-50 rounded-lg">
+          <Book className="w-8 h-8 mx-auto text-purple-500 mb-2" />
+          <div className="text-2xl font-bold text-purple-600">3</div>
+          <div className="text-sm text-gray-600">Domains</div>
+        </div>
+        <div className="text-center p-4 bg-orange-50 rounded-lg">
+          <Calendar className="w-8 h-8 mx-auto text-orange-500 mb-2" />
+          <div className="text-2xl font-bold text-orange-600">$405</div>
+          <div className="text-sm text-gray-600">Members ($555 non)</div>
+        </div>
+      </div>
+
+      {/* Prerequisites Alert */}
+      <div className="mb-8 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+        <div className="flex items-start gap-3">
+          <AlertCircle className="w-5 h-5 text-yellow-600 mt-0.5" />
+          <div>
+            <h3 className="font-semibold text-yellow-800 mb-2">📋 Prerequisites Check</h3>
+            <div className="grid md:grid-cols-2 gap-4 text-sm text-yellow-700">
+              <div>
+                <h4 className="font-semibold">Bachelor's Degree Path:</h4>
+                <ul className="space-y-1 mt-1">
+                  <li>□ 4-year degree or global equivalent</li>
+                  <li>□ 3 years of PM experience (4,500 hours)</li>
+                  <li>□ 35 hours of PM education/training</li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-semibold">High School/Associate's Path:</h4>
+                <ul className="space-y-1 mt-1">
+                  <li>□ High school diploma or associate's degree</li>
+                  <li>□ 5 years of PM experience (7,500 hours)</li>
+                  <li>□ 35 hours of PM education/training</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Exam Domains */}
+      <div className="mb-8">
+        <h2 className="text-2xl font-bold mb-4 text-gray-800">🎯 Three Exam Domains</h2>
+        <div className="space-y-4">
+          {domains.map((domain, index) => (
+            <div key={index} className="border border-gray-200 rounded-lg overflow-hidden">
+              <button
+                onClick={() => toggleSection(`domain-${index}`)}
+                className="w-full p-4 bg-gray-50 hover:bg-gray-100 flex items-center justify-between"
+              >
+                <div className="flex items-center gap-3">
+                  <div className={`${domain.color} text-white p-2 rounded`}>
+                    {domain.icon}
+                  </div>
+                  <div className="text-left">
+                    <div className="font-semibold">{domain.name}</div>
+                    <div className="text-sm text-gray-600">{domain.percentage} of exam</div>
+                  </div>
+                </div>
+                <div className="text-gray-400">
+                  {expandedSections[`domain-${index}`] ? '▼' : '▶'}
+                </div>
+              </button>
+              
+              {expandedSections[`domain-${index}`] && (
+                <div className="p-4 bg-white">
+                  <p className="text-gray-700 mb-4">{domain.description}</p>
+                  
+                  <div className="mb-4">
+                    <h4 className="font-semibold mb-2">Key Topics:</h4>
+                    <div className="grid md:grid-cols-2 gap-2">
+                      {domain.keyTopics.map((topic, topicIndex) => (
+                        <div key={topicIndex} className="flex items-center gap-2 p-2 bg-gray-50 rounded text-sm">
+                          <div className={`w-2 h-2 rounded ${domain.color}`}></div>
+                          <span>{topic}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {domain.tasks && (
+                    <div>
+                      <h4 className="font-semibold mb-2">Key Tasks ({domain.tasks.length}):</h4>
+                      <div className="grid gap-1">
+                        {domain.tasks.slice(0, 8).map((task, taskIndex) => (
+                          <div key={taskIndex} className="text-xs p-2 bg-blue-50 rounded">
+                            • {task}
+                          </div>
+                        ))}
+                        {domain.tasks.length > 8 && (
+                          <div className="text-xs text-gray-500 p-2">
+                            ...and {domain.tasks.length - 8} more tasks
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Question Types */}
+      <div className="mb-8 p-4 bg-gradient-to-br from-indigo-50 to-purple-50 rounded-lg">
+        <h3 className="text-xl font-bold mb-3 text-indigo-800">📝 Question Types (New Format)</h3>
+        <div className="grid md:grid-cols-5 gap-3 text-sm">
+          <div className="text-center p-3 bg-white rounded shadow-sm">
+            <div className="font-semibold text-indigo-700">Multiple Choice</div>
+            <div className="text-gray-600 mt-1">Single correct answer</div>
+          </div>
+          <div className="text-center p-3 bg-white rounded shadow-sm">
+            <div className="font-semibold text-indigo-700">Multiple Response</div>
+            <div className="text-gray-600 mt-1">2+ correct answers</div>
+          </div>
+          <div className="text-center p-3 bg-white rounded shadow-sm">
+            <div className="font-semibold text-indigo-700">Matching</div>
+            <div className="text-gray-600 mt-1">Pair items correctly</div>
+          </div>
+          <div className="text-center p-3 bg-white rounded shadow-sm">
+            <div className="font-semibold text-indigo-700">Hotspot</div>
+            <div className="text-gray-600 mt-1">Click on diagram</div>
+          </div>
+          <div className="text-center p-3 bg-white rounded shadow-sm">
+            <div className="font-semibold text-indigo-700">Fill-in-blank</div>
+            <div className="text-gray-600 mt-1">Limited use</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Key Formulas */}
+      <div className="mb-8">
+        <h3 className="text-xl font-bold mb-3 text-gray-800">📊 Essential Formulas</h3>
+        <div className="grid md:grid-cols-2 gap-3">
+          {keyFormulas.map((formula, index) => (
+            <div key={index} className="p-3 bg-gray-50 rounded-lg font-mono text-sm">
+              {formula}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* 16-Week Study Plan */}
+      <div className="mb-8">
+        <h2 className="text-2xl font-bold mb-4 text-gray-800">📅 16-Week Study Timeline</h2>
+        <div className="space-y-3">
+          {studyPlan.map((week, index) => (
+            <div key={index} className="border border-gray-200 rounded-lg">
+              <button
+                onClick={() => toggleSection(`week-${index}`)}
+                className="w-full p-4 bg-gray-50 hover:bg-gray-100 flex items-center justify-between"
+              >
+                <div className="text-left">
+                  <div className="font-semibold">{week.week}</div>
+                  <div className="text-sm text-gray-600">{week.focus}</div>
+                </div>
+                <div className="text-gray-400">
+                  {expandedSections[`week-${index}`] ? '▼' : '▶'}
+                </div>
+              </button>
+              
+              {expandedSections[`week-${index}`] && (
+                <div className="p-4 bg-white space-y-2">
+                  {week.tasks.map((task, taskIndex) => (
+                    <TaskItem key={`${index}-${taskIndex}`} id={`week-${index}-task-${taskIndex}`}>
+                      {task}
+                    </TaskItem>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Study Strategy */}
+      <div className="mb-8 p-6 bg-gradient-to-br from-green-50 to-blue-50 rounded-lg border border-green-200">
+        <h3 className="text-xl font-bold mb-4 text-green-800">🎯 Study Strategy & Tips</h3>
+        <div className="grid md:grid-cols-2 gap-6">
+          <div>
+            <h4 className="font-semibold mb-2 text-green-700">Focus Areas:</h4>
+            <ul className="space-y-1 text-sm text-gray-700">
+              <li>• Process domain = 50% of exam (highest priority)</li>
+              <li>• Scenario-based questions are 60% of exam</li>
+              <li>• Equal split: 50% predictive, 50% agile/hybrid</li>
+              <li>• Memorize key formulas (EVM calculations)</li>
+              <li>• Practice different question types</li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-semibold mb-2 text-green-700">Exam Day Tips:</h4>
+            <ul className="space-y-1 text-sm text-gray-700">
+              <li>• Read scenarios carefully (key details matter)</li>
+              <li>• Eliminate obviously wrong answers first</li>
+              <li>• Look for "best" not "perfect" answers</li>
+              <li>• Answer all questions (no negative marking)</li>
+              <li>• Use the 10-minute breaks strategically</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      {/* Recommended Resources */}
+      <div className="mb-8">
+        <h3 className="text-xl font-bold mb-4 text-gray-800">📚 Recommended Study Resources</h3>
+        <div className="grid md:grid-cols-3 gap-4">
+          <div className="p-4 border border-gray-200 rounded-lg">
+            <h4 className="font-semibold mb-2 text-blue-600">Official PMI</h4>
+            <ul className="text-sm space-y-1 text-gray-700">
+              <li>• PMBOK Guide 7th Edition</li>
+              <li>• PMI Practice Exam ($99)</li>
+              <li>• PMI Authorized Training Partners</li>
+              <li>• Agile Practice Guide</li>
+            </ul>
+          </div>
+          <div className="p-4 border border-gray-200 rounded-lg">
+            <h4 className="font-semibold mb-2 text-green-600">Popular Prep Materials</h4>
+            <ul className="text-sm space-y-1 text-gray-700">
+              <li>• Rita Mulcahy's PMP Exam Prep</li>
+              <li>• PM PrepCast Simulator</li>
+              <li>• Andrew Ramdayal (Udemy)</li>
+              <li>• Joseph Phillips courses</li>
+            </ul>
+          </div>
+          <div className="p-4 border border-gray-200 rounded-lg">
+            <h4 className="font-semibold mb-2 text-purple-600">Practice & Support</h4>
+            <ul className="text-sm space-y-1 text-gray-700">
+              <li>• PMI Local Chapter meetings</li>
+              <li>• PMP study groups</li>
+              <li>• Mock exam simulators</li>
+              <li>• Reddit r/PMP community</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      {/* Agile vs Predictive Split */}
+      <div className="p-4 bg-orange-50 border border-orange-200 rounded-lg">
+        <h4 className="font-semibold text-orange-800 mb-2">⚡ 50/50 Split: Predictive vs Agile/Hybrid</h4>
+        <div className="grid md:grid-cols-2 gap-4 text-sm">
+          <div>
+            <h5 className="font-medium mb-1">Predictive (Traditional):</h5>
+            <div className="text-gray-700">Waterfall, detailed upfront planning, sequential phases, fixed scope</div>
+          </div>
+          <div>
+            <h5 className="font-medium mb-1">Agile/Hybrid:</h5>
+            <div className="text-gray-700">Scrum, Kanban, iterative delivery, adaptive planning, customer collaboration</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
